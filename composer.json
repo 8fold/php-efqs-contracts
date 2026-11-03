@@ -1,0 +1,9 @@
+{
+  "name": "8fold/php-efqs-contracts",
+  "description": "Framework-agnostic PHP attributes, interfaces, traits, and enums for structural quality standards.",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.5"
+  }
+}
