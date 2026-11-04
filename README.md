@@ -2,8 +2,6 @@
 
 Framework-agnostic PHP attributes, interfaces, traits, and enums for structural quality standards.
 
-> **Note for AI agents:** This document provides architectural context and package boundaries for human developers. For operational constraints and execution guidelines, read [`AGENTS.md`](./AGENTS.md). If you arrived here via `AGENTS.md`, review this README first for project orientation.
-
 ---
 
 ## Purpose
