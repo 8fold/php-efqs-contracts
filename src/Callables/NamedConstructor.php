@@ -8,14 +8,11 @@ use Attribute;
 
 /**
  * Marks a static method as an intentional construction path for its class
- * (see the glossary's named constructor entry). The taxonomy stack
- * (Method, StaticMethod) decorates this attribute class, so call sites
- * carry the single attribute. Taxonomy markers target both methods and
- * classes: they decorate consumers' methods and each other's classes.
+ * (see the glossary's named constructor entry). Extends StaticMethod, so
+ * the taxonomy chain resolves by reflection; call sites carry the single
+ * attribute.
  */
 #[Attribute(Attribute::TARGET_METHOD)]
-#[Method]
-#[StaticMethod]
-final class NamedConstructor
+final class NamedConstructor extends StaticMethod
 {
 }

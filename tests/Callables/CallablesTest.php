@@ -27,30 +27,27 @@ final class CallablesTest extends TestCase
     }
 
     #[Test]
-    public function the_taxonomy_decorates_the_attribute_classes(): void
+    public function the_taxonomy_is_an_inheritance_chain(): void
     {
-        $namedConstructor = (new ReflectionClass(NamedConstructor::class))->getAttributes();
-        $staticMethod = (new ReflectionClass(StaticMethod::class))->getAttributes();
-
-        self::assertContains(
-            Method::class,
-            array_map(fn (ReflectionAttribute $attribute): string => $attribute->getName(), $namedConstructor),
-        );
-        self::assertContains(
-            StaticMethod::class,
-            array_map(fn (ReflectionAttribute $attribute): string => $attribute->getName(), $namedConstructor),
-        );
-        self::assertContains(
-            Method::class,
-            array_map(fn (ReflectionAttribute $attribute): string => $attribute->getName(), $staticMethod),
-        );
+        self::assertTrue((new ReflectionClass(NamedConstructor::class))->isSubclassOf(StaticMethod::class));
+        self::assertTrue((new ReflectionClass(StaticMethod::class))->isSubclassOf(Method::class));
     }
 
     #[Test]
-    public function the_attributes_are_final(): void
+    public function one_is_instanceof_read_resolves_the_whole_chain(): void
     {
-        self::assertTrue((new ReflectionClass(Method::class))->isFinal());
-        self::assertTrue((new ReflectionClass(StaticMethod::class))->isFinal());
+        $attributes = (new ReflectionMethod(ProbeFactory::class, 'create'))
+            ->getAttributes(Method::class, ReflectionAttribute::IS_INSTANCEOF);
+
+        self::assertCount(1, $attributes);
+        self::assertSame(NamedConstructor::class, $attributes[0]->getName());
+    }
+
+    #[Test]
+    public function extension_points_are_open_and_the_leaf_is_final(): void
+    {
+        self::assertFalse((new ReflectionClass(Method::class))->isFinal());
+        self::assertFalse((new ReflectionClass(StaticMethod::class))->isFinal());
         self::assertTrue((new ReflectionClass(NamedConstructor::class))->isFinal());
     }
 }

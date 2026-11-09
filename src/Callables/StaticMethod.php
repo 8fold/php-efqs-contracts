@@ -7,12 +7,10 @@ namespace Eightfold\EfqsContracts\Callables;
 use Attribute;
 
 /**
- * Taxonomy marker: the decorated callable is a static method. The attribute
- * class is itself decorated with Method, declaring the classification once;
- * consumers write the single specialized attribute.
+ * Taxonomy marker: the decorated callable is a static method. Extends
+ * Method, so one IS_INSTANCEOF read against Method matches.
  */
-#[Attribute(Attribute::TARGET_METHOD | Attribute::TARGET_CLASS)]
-#[Method]
-final class StaticMethod
+#[Attribute(Attribute::TARGET_METHOD)]
+class StaticMethod extends Method
 {
 }
