@@ -8,9 +8,14 @@ use Attribute;
 
 /**
  * Taxonomy marker: the decorated callable is a static method. Extends
- * Method, so one IS_INSTANCEOF read against Method matches.
+ * Method, so one IS_INSTANCEOF read against Method matches. The DEFINITION
+ * constant is the glossary's canonical content for the term.
  */
 #[Attribute(Attribute::TARGET_METHOD)]
 class StaticMethod extends Method
 {
+    public const string DEFINITION = <<<'TEXT'
+        a method declared `static`, dispatched on the class itself (`Name::method()`); has no
+        `$this`.
+        TEXT;
 }
