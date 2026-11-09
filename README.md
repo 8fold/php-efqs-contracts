@@ -6,7 +6,7 @@ Framework-agnostic PHP attributes, interfaces, traits, and enums for structural 
 
 ## Purpose
 
-This package defines generic, framework-agnostic PHP attributes, interfaces, traits, and enums to establish structural expectations (such as class finality and method constraints) across codebases. It operates with zero runtime dependencies and can be adopted independently or alongside other 8fold Quality Suite packages.
+This package defines generic, framework-agnostic PHP attributes, interfaces, traits, and enums to establish structural expectations (such as class finality and method constraints) across codebases. It operates with zero runtime dependencies and can be adopted independently or alongside other 8fold Quality Suite packages. Canonical terms live in the [glossary](docs/glossary.md).
 
 ## Requirements
 
