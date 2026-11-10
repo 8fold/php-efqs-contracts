@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsContracts\Tests\Callables;
 
+use Eightfold\EfqsContracts\Callables\InstanceMethod;
 use Eightfold\EfqsContracts\Callables\Method;
 use Eightfold\EfqsContracts\Callables\NamedConstructor;
 use Eightfold\EfqsContracts\Callables\StaticMethod;
@@ -31,6 +32,7 @@ final class CallablesTest extends TestCase
     {
         self::assertTrue((new ReflectionClass(NamedConstructor::class))->isSubclassOf(StaticMethod::class));
         self::assertTrue((new ReflectionClass(StaticMethod::class))->isSubclassOf(Method::class));
+        self::assertTrue((new ReflectionClass(InstanceMethod::class))->isSubclassOf(Method::class));
     }
 
     #[Test]
@@ -44,10 +46,11 @@ final class CallablesTest extends TestCase
     }
 
     #[Test]
-    public function extension_points_are_open_and_the_leaf_is_final(): void
+    public function extension_points_are_open_and_the_leaves_are_final(): void
     {
         self::assertFalse((new ReflectionClass(Method::class))->isFinal());
         self::assertFalse((new ReflectionClass(StaticMethod::class))->isFinal());
         self::assertTrue((new ReflectionClass(NamedConstructor::class))->isFinal());
+        self::assertTrue((new ReflectionClass(InstanceMethod::class))->isFinal());
     }
 }
