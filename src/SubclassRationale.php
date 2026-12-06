@@ -7,7 +7,7 @@ namespace Eightfold\EfqsContracts;
 use Attribute;
 
 #[Attribute(Attribute::TARGET_CLASS)]
-final class InheritanceRationale
+final class SubclassRationale
 {
     public function __construct(public readonly string $rationale)
     {
