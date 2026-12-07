@@ -13,7 +13,9 @@ use PHPUnit\Framework\TestCase;
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionMethod;
+use Eightfold\EfqsContracts\SubclassRationale;
 
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class CallablesTest extends TestCase
 {
     #[Test]

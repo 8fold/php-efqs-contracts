@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Eightfold\EfqsContracts\Callables;
 
 use Attribute;
+use Eightfold\EfqsContracts\SubclassRationale;
 
 /**
  * Marks a static method as an intentional construction path for its class.
@@ -12,6 +13,7 @@ use Attribute;
  * sites carry the single attribute. The DEFINITION constant is the
  * glossary's canonical content for the term.
  */
+#[SubclassRationale('Final named-constructor slot in the callables taxonomy.')]
 #[Attribute(Attribute::TARGET_METHOD)]
 final class NamedConstructor extends StaticMethod
 {
