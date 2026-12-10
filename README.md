@@ -25,4 +25,6 @@ composer require 8fold/php-efqs-contracts
 
 Import the attributes, interfaces, or traits directly into your PHP classes. Because the package has zero dependencies, it imposes no external runtime overhead on your application.
 
+The `Eightfold\EfqsContracts\CanAccessThis` attribute is available for voluntary use: decorate a class, method, or property to declare that `$this` access is intentional in that scope. It is a marker only — no enforcement machinery accompanies it.
+
 ---
