@@ -27,4 +27,6 @@ Import the attributes, interfaces, or traits directly into your PHP classes. Bec
 
 The `Eightfold\EfqsContracts\CanAccessThis` attribute is available for voluntary use: decorate a class, method, or property to declare that `$this` access is intentional in that scope. It is a marker only — no enforcement machinery accompanies it.
 
+The `Eightfold\EfqsContracts\HasAccessToThis` attribute is likewise available for voluntary use: decorate a class, method, or property to declare that `$this` is available in that scope. The two attributes address different axes — `HasAccessToThis` states the *capability* (`$this` is bound here), while `CanAccessThis` states the *sanction* (`$this` use is permitted here, typically as an exemption under a convention that restricts it). It is a marker only — no enforcement machinery accompanies it.
+
 ---
