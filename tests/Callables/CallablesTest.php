@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsContracts\Tests\Callables;
 
+use Eightfold\EfqsContracts\Tests\Callables\ProbeFactory;
+
+
 use Eightfold\EfqsContracts\Callables\InstanceMethod;
 use Eightfold\EfqsContracts\Callables\Method;
 use Eightfold\EfqsContracts\Callables\NamedConstructor;

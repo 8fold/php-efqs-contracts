@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Eightfold\EfqsContracts\Callables;
 
+use Eightfold\EfqsContracts\Callables\Method;
+
+
 use Attribute;
 use Eightfold\EfqsContracts\SubclassRationale;
 
