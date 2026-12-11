@@ -7,6 +7,7 @@ namespace Eightfold\EfqsContracts\Tests\HasAccessToThis;
 use Eightfold\EfqsContracts\Callables\InstanceMethod;
 use Eightfold\EfqsContracts\HasAccessToThis;
 use Eightfold\EfqsContracts\SubclassRationale;
+use Eightfold\EfqsContracts\Tests\HasAccessToThis\Probe;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use PropertyHookType;
