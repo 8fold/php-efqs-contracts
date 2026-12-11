@@ -6,6 +6,7 @@ namespace Eightfold\EfqsContracts\Tests\CanAccessThis;
 
 use Eightfold\EfqsContracts\CanAccessThis;
 use Eightfold\EfqsContracts\SubclassRationale;
+use Eightfold\EfqsContracts\Tests\CanAccessThis\Probe;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use PropertyHookType;
